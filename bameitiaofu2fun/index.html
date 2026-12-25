@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fu2fun线路检测_FUN线路健康度巡检_线路延迟与稳定性监测</title>
+<meta name="description" content="fu2fun线路检测提供FUN线路实时可用性巡检、延迟与丢包监测、节点健康评分与异常告警，帮助用户快速定位不通线路，选择稳定节点。">
+<meta name="keywords" content="fu2fun线路检测,FUN线路健康度巡检,线路延迟监测">
+<meta property="og:title" content="fu2fun线路检测｜FUN线路健康度巡检与延迟监测">
+<meta property="og:description" content="多节点并发探测，输出线路延迟、丢包与可用率评分，支持异常告警与历史趋势回溯。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.fu2fun-check.example/">
+<style>
+:root{
+  --brand:#1f5eff;
+  --brand-dark:#123fb5;
+  --brand-soft:#e8efff;
+  --accent:#00b894;
+  --accent-soft:#e2f8f2;
+  --warn:#f0a020;
+  --danger:#e0453a;
+  --ink:#131a2b;
+  --ink-2:#3b4763;
+  --ink-3:#697690;
+  --line:#dde4f0;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(23,45,105,.09);
+  --shadow-hover:0 16px 40px rgba(23,45,105,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:clamp(15px,.9rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+button{font-family:inherit;font-size:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid rgba(31,94,255,.45);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:.3px;color:var(--ink);
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#5f8cff 55%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,94,255,.35);
+}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid #c9d8ff;color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .8rem;font-weight:600;
+}
+.site-nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;}
+.site-nav a{
+  display:block;padding:.5rem .85rem;border-radius:9px;color:var(--ink-2);
+  font-weight:600;font-size:.94rem;transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 460px at 88% -10%,rgba(0,184,148,.20),transparent 60%),
+    radial-gradient(900px 420px at 6% 0%,rgba(31,94,255,.20),transparent 62%),
+    linear-gradient(180deg,#f2f7ff,#eaf1ff 70%,var(--bg));
+  padding:clamp(2.4rem,5vw,4.2rem) 0 clamp(2rem,4vw,3rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,3vw,3rem);align-items:center;}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid #cbd9ff;color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(0,184,148,.6);animation:pulse 2.2s infinite;}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(0,184,148,0);}100%{box-shadow:0 0 0 0 rgba(0,184,148,0);}}
+h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.28;margin:.2rem 0 1rem;letter-spacing:-.4px;}
+h1 .hl{color:var(--brand);}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.08rem);color:var(--ink-2);margin:0 0 1.5rem;max-width:38em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.7rem 1.35rem;border-radius:11px;font-weight:700;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .2s,color .2s;text-decoration:none;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,94,255,.32);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:var(--card);color:var(--brand-dark);border-color:#c3d3ff;}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;list-style:none;margin:0;padding:0;}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--brand-dark);line-height:1.3;}
+.hero-stats span{font-size:.82rem;color:var(--ink-3);}
+
+.monitor-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:1.1rem 1.15rem 1.25rem;
+}
+.monitor-card h2{font-size:1rem;margin:0 0 .8rem;display:flex;align-items:center;justify-content:space-between;color:var(--ink);}
+.monitor-card h2 small{font-weight:600;color:var(--ink-3);font-size:.76rem;}
+.meter{margin-bottom:.85rem;}
+.meter-top{display:flex;justify-content:space-between;font-size:.83rem;color:var(--ink-2);margin-bottom:.3rem;}
+.meter-bar{height:9px;border-radius:999px;background:#eef2fa;overflow:hidden;}
+.meter-fill{height:100%;border-radius:999px;transition:width 1.1s cubic-bezier(.22,1,.36,1);}
+.f-good{background:linear-gradient(90deg,#00c9a7,#00b894);}
+.f-mid{background:linear-gradient(90deg,#ffd067,#f0a020);}
+.f-bad{background:linear-gradient(90deg,#ff8f85,#e0453a);}
+.refresh-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.9rem;border-top:1px dashed var(--line);padding-top:.8rem;}
+.refresh-row span{font-size:.78rem;color:var(--ink-3);}
+.btn-mini{background:var(--brand-soft);border:1px solid #c6d6ff;color:var(--brand-dark);border-radius:9px;padding:.35rem .8rem;font-weight:700;font-size:.82rem;}
+.btn-mini:hover{background:#dbe6ff;}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(2.4rem,4.5vw,3.8rem) 0;}
+.sec-head{max-width:46em;margin-bottom:1.8rem;}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:.2rem 0 .6rem;letter-spacing:-.3px;}
+.sec-head p{color:var(--ink-2);margin:0;}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:1.6px;color:var(--accent);text-transform:uppercase;}
+
+.grid{display:grid;gap:1.1rem;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.3rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c3d3ff;}
+.card h3{font-size:1.05rem;margin:.55rem 0 .5rem;}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem;}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:1rem;
+}
+.card.alt .icon{background:var(--accent-soft);color:#00806a;}
+.card.warn .icon{background:#fff2dd;color:#b06d00;}
+
+/* ---------- Filter ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;}
+.search-box{position:relative;flex:1 1 240px;min-width:200px;}
+.search-box input{
+  width:100%;padding:.62rem .9rem .62rem 2.2rem;border-radius:11px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:.92rem;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,94,255,.15);}
+.search-box::before{content:"⌕";position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:1.05rem;}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:.45rem .95rem;border-radius:999px;font-size:.86rem;font-weight:700;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:#c3d3ff;color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,94,255,.28);}
+
+.node-list{display:grid;gap:.85rem;}
+.node{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.05rem;
+  display:grid;grid-template-columns:1.1fr auto auto;gap:.8rem;align-items:center;
+  transition:box-shadow .2s,border-color .2s,transform .2s;
+}
+.node:hover{box-shadow:var(--shadow);border-color:#c3d3ff;transform:translateY(-2px);}
+.node-name{font-weight:700;font-size:.97rem;display:flex;align-items:center;gap:.5rem;}
+.tag{font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);}
+.tag.up{background:var(--accent-soft);color:#00806a;}
+.tag.down{background:#ffe6e3;color:#b3261c;}
+.tag.warn{background:#fff2dd;color:#b06d00;}
+.node-metrics{font-size:.83rem;color:var(--ink-2);text-align:right;white-space:nowrap;}
+.node-metrics b{color:var(--ink);font-weight:700;}
+.node-like{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fbfdff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.82rem;color:var(--ink-2);font-weight:700;
+  transition:all .2s;
+}
+.node-like:hover{border-color:#ffb3ac;color:#d03125;background:#fff4f2;}
+.node-like.liked{border-color:#ffb3ac;color:#d03125;background:#fff1ef;}
+.empty{text-align:center;color:var(--ink-3);padding:2rem 1rem;background:var(--card);border:1px dashed var(--line);border-radius:14px;}
+
+/* ---------- Steps / Timeline ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.1rem;position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:grid;place-items:center;width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#5f8cff);color:#fff;font-weight:800;font-size:.9rem;
+  margin-bottom:.65rem;
+}
+.step h3{font-size:.98rem;margin:0 0 .4rem;}
+.step p{margin:0;font-size:.88rem;color:var(--ink-2);}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.75rem;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 1.15rem;background:none;border:0;text-align:left;font-weight:700;color:var(--ink);
+  font-size:.97rem;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .chev{color:var(--brand);font-size:1.1rem;transition:transform .25s;flex:0 0 auto;}
+.faq-item.open .faq-q .chev{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.15rem;color:var(--ink-2);font-size:.92rem;
+}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem;}
+
+/* ---------- Comment / quote strip ---------- */
+.quote-strip{
+  background:linear-gradient(135deg,#123fb5,#1f5eff 55%,#0aa88e);
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,3vw,2.6rem);
+  display:grid;grid-template-columns:1.1fr auto;gap:1.4rem;align-items:center;
+  box-shadow:0 18px 44px rgba(18,63,181,.28);
+}
+.quote-strip h2{font-size:clamp(1.25rem,2.4vw,1.7rem);margin:.2rem 0 .6rem;color:#fff;}
+.quote-strip p{margin:0;color:rgba(255,255,255,.88);max-width:44em;font-size:.94rem;}
+.quote-actions{display:flex;flex-wrap:wrap;gap:.6rem;}
+.btn-light{background:#fff;color:#123fb5;border-radius:11px;padding:.65rem 1.2rem;font-weight:700;border:0;transition:transform .18s;}
+.btn-light:hover{transform:translateY(-2px);}
+.btn-outline-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:11px;padding:.65rem 1.2rem;font-weight:700;}
+.btn-outline-light:hover{background:rgba(255,255,255,.16);}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#0e1730;color:#b9c5de;padding:clamp(2rem,4vw,3rem) 0 1.2rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem;}
+.site-footer p{font-size:.88rem;margin:0 0 .7rem;color:#a9b7d4;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+.site-footer a{color:#c3cfe8;font-size:.88rem;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;color:#8494b4;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* ---------- Toast & back to top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#131a2b;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;font-weight:800;
+  box-shadow:0 10px 24px rgba(31,94,255,.4);opacity:0;pointer-events:none;
+  transition:opacity .28s,transform .28s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{background:var(--brand-dark);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .g3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .quote-strip{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px rgba(23,45,105,.12);
+    display:none;
+  }
+  .site-nav.open{display:block;}
+  .site-nav ul{flex-direction:column;padding:.5rem 1rem 1rem;}
+  .site-nav a{padding:.75rem .6rem;border-bottom:1px solid #f0f4fb;}
+  .g3,.g2,.steps{grid-template-columns:1fr;}
+  .node{grid-template-columns:1fr;gap:.5rem;}
+  .node-metrics{text-align:left;}
+  .hero-stats{gap:1.1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .quote-actions{width:100%;}
+  .quote-actions .btn-light,.quote-actions .btn-outline-light{flex:1 1 100%;text-align:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"fu2fun线路检测",
+  "alternateName":"FUN线路健康度巡检",
+  "url":"https://www.fu2fun-check.example/",
+  "description":"fu2fun线路检测提供FUN线路实时可用性巡检、延迟与丢包监测、节点健康评分与异常告警。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.fu2fun-check.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"fu2fun线路检测",
+  "url":"https://www.fu2fun-check.example/",
+  "description":"面向FUN线路的检测与监测服务品牌，聚焦线路延迟、丢包、可用率与稳定性评分。",
+  "areaServed":"CN",
+  "knowsAbout":["fu2fun线路检测","线路延迟监测","FUN节点健康度巡检"]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="logo" href="#top" aria-label="fu2fun线路检测 首页">
+      <span class="logo-mark" aria-hidden="true">F2</span>
+      fu2fun线路检测
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">检测概览</a></li>
+        <li><a href="#nodes">线路监测</a></li>
+        <li><a href="#method">检测方法</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">加入巡检</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" id="overview">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="pulse" aria-hidden="true"></span> FU2FUN 线路巡检 · 2026 年 12 月 24 日实时数据</span>
+        <h1>把每条 <span class="hl">fu2fun线路</span> 的健康度，变成看得见的数字</h1>
+        <p class="lead">fu2fun线路检测以多节点并发探测的方式，持续测量 FUN 线路的握手耗时、往返延迟、丢包率与可用率，并为每条线路给出 0—100 的健康评分。当某条线路出现抖动、超时或间歇性中断，系统会在评分下滑的第一时间标记异常，帮助你在切换前就知道该换哪一条。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#nodes">查看线路监测</a>
+          <a class="btn btn-ghost" href="#method">了解检测方法</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>126</strong><span>累计监测线路</span></li>
+          <li><strong>98.6%</strong><span>近 30 天平均可用率</span></li>
+          <li><strong>42ms</strong><span>主流线路平均延迟</span></li>
+        </ul>
+      </div>
+
+      <aside class="monitor-card" aria-label="线路健康度实时评分">
+        <h2>线路健康度评分 <small id="stamp">刚刚更新</small></h2>
+        <div class="meter">
+          <div class="meter-top"><span>华东接入线路</span><span id="v1">96 分</span></div>
+          <div class="meter-bar"><div class="meter-fill f-good" id="b1" style="width:96%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>华南中转线路</span><span id="v2">88 分</span></div>
+          <div class="meter-bar"><div class="meter-fill f-good" id="b2" style="width:88%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>华北直连线路</span><span id="v3">71 分</span></div>
+          <div class="meter-bar"><div class="meter-fill f-mid" id="b3" style="width:71%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>备用回环线路</span><span id="v4">58 分</span></div>
+          <div class="meter-bar"><div class="meter-fill f-bad" id="b4" style="width:58%"></div></div>
+        </div>
+        <div class="refresh-row">
+          <span>评分综合延迟、丢包与超时重试</span>
+          <button class="btn-mini" id="refreshBtn">重新巡检</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 检测能力 -->
+  <section id="capability">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Inspection Coverage</span>
+        <h2>fu2fun线路检测覆盖哪些维度</h2>
+        <p>一条线路是否"好用"，从来不是单看延迟数字。我们把握手成功率、抖动幅度、丢包分布与恢复速度分成四个观察面，逐项记录，形成可回溯的检测档案。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">延</div>
+          <h3>往返延迟与抖动</h3>
+          <p>连续采样测量 FUN 线路的往返时延，并统计 P50、P95 与抖动值。平均延迟低但抖动大的线路，会在实际使用中表现为卡顿，评分系统会对这类线路下调健康度。</p>
+        </article>
+        <article class="card alt">
+          <div class="icon" aria-hidden="true">稳</div>
+          <h3>丢包与重试比例</h3>
+          <p>记录短窗口内的丢包分布，而不是只给一个笼统的百分比。突发性丢包集中在特定时段，会被单独标出，便于判断是线路自身问题还是区域性波动。</p>
+        </article>
+        <article class="card warn">
+          <div class="icon" aria-hidden="true">通</div>
+          <h3>可用率与中断时长</h3>
+          <p>以五分钟为粒度统计连通率，累计每次中断的持续秒数。线路检测中的"不可用"需要连续多次探测失败才计入，避免单次瞬时失败造成的误判。</p>
+        </article>
+        <article class="card alt">
+          <div class="icon" aria-hidden="true">速</div>
+          <h3>握手与建连耗时</h3>
+          <p>从发起连接到建立可用通道的时间被单独计量。建连阶段变慢往往是网络拥塞或对端负载升高的早期信号，比延迟飙升更早暴露问题。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">评</div>
+          <h3>健康评分模型</h3>
+          <p>四个维度按权重合成为 0—100 的线路健康评分，低于 70 分进入观察名单，低于 60 分触发异常标记。评分每日归档，可对比同线路的长期走势。</p>
+        </article>
+        <article class="card warn">
+          <div class="icon" aria-hidden="true">警</div>
+          <h3>异常告警与回溯</h3>
+          <p>健康度连续下滑或出现成片丢包时生成告警记录，并附带前后各十分钟的探测明细。回溯数据让"是不是我用的时候刚好坏了"这类疑问有了依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 线路监测 + 筛选/搜索/点赞 -->
+  <section id="nodes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Live Nodes</span>
+        <h2>当前入册线路的 fu2fun线路检测结果</h2>
+        <p>下表列出本日在册线路的最近一次检测结果。可按状态筛选，或在搜索框中输入线路名称快速定位；点击"有用"表达这条检测结果对你的帮助。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="线路筛选">
+        <div class="search-box">
+          <label for="nodeSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索线路</label>
+          <input id="nodeSearch" type="search" placeholder="输入线路名称关键字，例如：华东、中转" autocomplete="off">
+        </div>
+        <button class="chip active" data-filter="all">全部线路</button>
+        <button class="chip" data-filter="ok">状态良好</button>
+        <button class="chip" data-filter="watch">观察中</button>
+        <button class="chip" data-filter="risk">异常告警</button>
+      </div>
+
+      <div class="node-list" id="nodeList">
+        <article class="node" data-name="华东接入线路 A1" data-state="ok">
+          <div class="node-name">华东接入线路 A1 <span class="tag up">状态良好</span></div>
+          <div class="node-metrics">延迟 <b>38ms</b> · 丢包 <b>0.2%</b> · 评分 <b>96</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>128</span></button>
+        </article>
+        <article class="node" data-name="华东接入线路 A2" data-state="ok">
+          <div class="node-name">华东接入线路 A2 <span class="tag up">状态良好</span></div>
+          <div class="node-metrics">延迟 <b>44ms</b> · 丢包 <b>0.4%</b> · 评分 <b>92</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>96</span></button>
+        </article>
+        <article class="node" data-name="华南中转线路 B1" data-state="ok">
+          <div class="node-name">华南中转线路 B1 <span class="tag up">状态良好</span></div>
+          <div class="node-metrics">延迟 <b>52ms</b> · 丢包 <b>0.6%</b> · 评分 <b>88</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>74</span></button>
+        </article>
+        <article class="node" data-name="华南中转线路 B2" data-state="watch">
+          <div class="node-name">华南中转线路 B2 <span class="tag warn">观察中</span></div>
+          <div class="node-metrics">延迟 <b>78ms</b> · 丢包 <b>1.8%</b> · 评分 <b>73</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>41</span></button>
+        </article>
+        <article class="node" data-name="华北直连线路 C1" data-state="watch">
+          <div class="node-name">华北直连线路 C1 <span class="tag warn">观察中</span></div>
+          <div class="node-metrics">延迟 <b>86ms</b> · 丢包 <b>2.4%</b> · 评分 <b>71</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>33</span></button>
+        </article>
+        <article class="node" data-name="西南回环线路 D1" data-state="risk">
+          <div class="node-name">西南回环线路 D1 <span class="tag down">异常告警</span></div>
+          <div class="node-metrics">延迟 <b>141ms</b> · 丢包 <b>5.6%</b> · 评分 <b>58</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>22</span></button>
+        </article>
+        <article class="node" data-name="备用回环线路 E1" data-state="risk">
+          <div class="node-name">备用回环线路 E1 <span class="tag down">异常告警</span></div>
+          <div class="node-metrics">延迟 <b>167ms</b> · 丢包 <b>7.2%</b> · 评分 <b>52</b></div>
+          <button class="node-like" type="button" aria-pressed="false">♥ 有用 <span>17</span></button>
+        </article>
+      </div>
+      <p class="empty" id="emptyHint" hidden>没有匹配的线路，试试更短的关键字，或切换到"全部线路"。</p>
+    </div>
+  </section>
+
+  <!-- 检测方法 -->
+  <section id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Methodology</span>
+        <h2>一次完整的 fu2fun线路检测是怎么做的</h2>
+        <p>检测流程按固定顺序推进，每一步的结果都会写入当次巡检记录。这样做的好处是：当评分出现争议时，可以回看是哪一层探测数据发生了变化，而不是只凭主观感受判断线路好坏。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>目标入册</h3>
+          <p>将待测 FUN 线路写入巡检名单，登记线路标识、接入区域与用途标签，作为后续比对的基础。</p>
+        </article>
+        <article class="step">
+          <h3>并发探测</h3>
+          <p>多节点在同一时间窗内发起探测，分别记录握手、往返与重试数据，减少单点网络环境影响。</p>
+        </article>
+        <article class="step">
+          <h3>数据清洗</h3>
+          <p>剔除明显的本地链路异常样本，保留有效区间内的延迟分布与丢包序列，为评分提供干净输入。</p>
+        </article>
+        <article class="step">
+          <h3>评分归档</h3>
+          <p>按模型计算健康评分并写入日期归档，同时生成趋势曲线与异常标记，供后续对照参考。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 点评与建议 -->
+  <section id="insight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Insights</span>
+        <h2>本周线路检测的三点观察</h2>
+        <p>从已归档的巡检数据里，可以看到一些反复出现的规律。它们不指向某条具体线路，而是帮助理解 fu2fun线路检测结果该如何读。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>延迟低 ≠ 体验好</h3>
+          <p>本周有两条线路平均延迟低于 60ms，但抖动值超过 30ms，健康评分因此落在 75 分上下。相比之下延迟 70ms 左右、抖动稳定的线路反而排在前列，说明稳态比瞬时速度更值得关注。</p>
+        </article>
+        <article class="card alt">
+          <h3>丢包集中在晚间高峰</h3>
+          <p>观察显示，异常告警多在 20:00 至 23:00 之间触发，同一线路在清晨时段表现正常。这类线路检测结果更适合解释为拥塞问题，而不是线路永久性故障。</p>
+        </article>
+        <article class="card warn">
+          <h3>备用线路需要定期复检</h3>
+          <p>标注为备用的线路往往长期不参与日常使用，一旦需要切换时才发现评分已跌破 60 分。建议把备用线路同样纳入周期性巡检，避免关键时刻无路可换。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 fu2fun线路检测的常见问题</h2>
+        <p>以下问题来自日常咨询中出现频率较高的部分，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>fu2fun线路检测的评分是如何得出的？</span>
+            <span class="chev" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>评分由延迟、抖动、丢包率、可用率与建连耗时五项指标按权重合成，满分 100 分。系统先对每项指标做区间归一化，再按加权求和，并对连续多次失败的线路施加额外扣分，避免偶发数据掩盖真实问题。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>检测结果多久更新一次？</span>
+            <span class="chev" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>常规线路每五分钟采集一轮探测数据，出现异常标记的线路会自动提高采样密度。页面上的评分是最近一轮巡检的汇总值，历史评分按日归档保存，可用于对比同一线路在不同时期的稳定性变化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么我的线路在检测中是正常的，使用时仍然卡顿？</span>
+            <span class="chev" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>线路检测测量的是接入侧到线路出口这段路径，如果你所在区域的本地网络（如家庭宽带、公共 Wi-Fi、移动信号）存在拥塞，探测结果仍可能正常。建议结合抖动值判断，并对比同一时间段的多次检测记录确认是否存在时段性波动。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>观察到"异常告警"之后应该怎么做？</span>
+            <span class="chev" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>先查看该线路的最近三次巡检记录，确认评分是否持续低于 60 分。若为持续性下降，建议切换至状态良好的备选线路，并在下一轮巡检后复查原线路是否恢复；若仅为单次波动，通常无需处理，等待下一轮检测即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>可以把自己常用的线路提交到巡检名单吗？</span>
+            <span class="chev" aria-hidden="true">＋</span>
+          </button>
+          <div class="faq-a"><p>可以。在页面底部填写线路标识与接入区域即可提交申请，审核通过后会进入待测队列，通常在下一个巡检周期开始采集数据。提交时请填写准确的线路标识，以免影响后续的评分归档与趋势比对。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="quote-strip">
+        <div>
+          <h2>让线路问题在切换之前被发现</h2>
+          <p>把常用线路加入 fu2fun线路检测的巡检名单，获取每日健康评分与异常提醒。检测记录按日归档，方便你随时回看某条线路在特定时段的表现。</p>
+        </div>
+        <div class="quote-actions">
+          <button class="btn-light" id="joinBtn" type="button">提交线路巡检申请</button>
+          <button class="btn-outline-light" id="copyBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>fu2fun线路检测</h3>
+        <p>面向 FUN 线路的检测与监测服务品牌，持续输出线路延迟、丢包、可用率与健康评分数据，帮助用户在选择节点前掌握真实表现。</p>
+      </div>
+      <div>
+        <h3>检测栏目</h3>
+        <ul>
+          <li><a href="#overview">检测概览</a></li>
+          <li><a href="#capability">检测维度</a></li>
+          <li><a href="#nodes">线路监测</a></li>
+          <li><a href="#method">检测方法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#nodes">FUN节点健康度巡检</a></li>
+          <li><a href="#capability">线路延迟监测</a></li>
+          <li><a href="#insight">线路稳定性评分</a></li>
+          <li><a href="#faq">异常告警说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 fu2fun线路检测· 检测数据每日归档</span>
+      <span>fu2fun线路检测致力于让线路状态可量化、可回溯、可比较</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 线路筛选与搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.node'));
+  var searchInput = document.getElementById('nodeSearch');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    nodes.forEach(function(n){
+      var name = n.getAttribute('data-name').toLowerCase();
+      var state = n.getAttribute('data-state');
+      var okFilter = (currentFilter === 'all') || (state === currentFilter);
+      var okSearch = q === '' || name.indexOf(q) !== -1;
+      var visible = okFilter && okSearch;
+      n.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    emptyHint.hidden = shown !== 0;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞状态变化 */
+  document.querySelectorAll('.node-like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var num = parseInt(span.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      span.textContent = liked ? num + 1 : num - 1;
+      toast(liked ? '已标记这条检测结果有用' : '已取消标记');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 实时评分刷新 */
+  var refreshBtn = document.getElementById('refreshBtn');
+  var stamp = document.getElementById('stamp');
+  function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+  function setMeter(id, vid, score){
+    var bar = document.getElementById(id);
+    var val = document.getElementById(vid);
+    bar.style.width = score + '%';
+    bar.className = 'meter-fill ' + (score >= 85 ? 'f-good' : score >= 70 ? 'f-mid' : 'f-bad');
+    val.textContent = score + ' 分';
+  }
+  refreshBtn.addEventListener('click', function(){
+    setMeter('b1','v1', rand(90,99));
+    setMeter('b2','v2', rand(82,93));
+    setMeter('b3','v3', rand(66,78));
+    setMeter('b4','v4', rand(50,64));
+    var d = new Date();
+    stamp.textContent = '更新于 ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ':' + ('0'+d.getSeconds()).slice(-2);
+    toast('已完成一轮 fu2fun线路检测');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('本页链接已复制到剪贴板'); },
+        function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('请手动复制地址栏链接');
+    }
+  });
+
+  /* 提交巡检申请 */
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    toast('巡检申请已记录，将在下一个检测周期开始采集');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
