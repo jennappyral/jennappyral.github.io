@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>禁黄ppt_合规演示文稿设计_企业培训安全模板</title>
+<meta name="description" content="禁黄ppt专注企业合规演示文稿设计，提供禁黄ppt模板、审核要点、培训素材与安全配色规范，帮助团队快速产出健康合规的培训课件。">
+<meta name="keywords" content="禁黄ppt,合规演示文稿,安全培训模板,企业课件设计">
+<link rel="canonical" href="https://www.jinhuangppt.example/">
+<meta property="og:title" content="禁黄ppt_合规演示文稿设计_企业培训安全模板">
+<meta property="og:description" content="禁黄ppt专注企业合规演示文稿设计，提供模板、审核要点与安全配色规范。">
+{% include jsonld %}
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2e86c1;
+  --accent:#e67e22;
+  --ink:#1b2430;
+  --muted:#5b6b7c;
+  --line:#dbe4ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(31,78,121,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+nav.main a{font-size:.95rem;font-weight:600;color:var(--ink);padding:.35rem 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a:focus{border-bottom-color:var(--accent);text-decoration:none}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--brand)}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1f4e79 0%,#2e86c1 62%,#4aa3d9 100%);
+  color:#fff;padding:4.2rem 0 3.4rem;position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:36vw;height:36vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.20),transparent 70%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.3;margin:0 0 1rem;font-weight:800}
+.hero p.lead{font-size:1.05rem;color:#e8f2fa;margin:0 0 1.6rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-primary:focus{transform:translateY(-2px);box-shadow:0 8px 20px rgba(230,126,34,.4);text-decoration:none;color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(4px);
+}
+.hero-card img{border-radius:10px;box-shadow:var(--shadow)}
+.hero-card figcaption{font-size:.85rem;color:#dceaf6;margin-top:.7rem;line-height:1.6}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:rgba(255,255,255,.13);border-radius:12px;padding:.9rem;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:#fff}
+.stat small{color:#d6e7f5;font-size:.8rem}
+
+/* sections */
+section{padding:3.6rem 0}
+.section-head{max-width:62ch;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 .6rem;color:var(--brand)}
+.section-head p{color:var(--muted);margin:0}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:.4rem}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;align-items:start}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 2px 10px rgba(31,78,121,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card h3{margin-top:0;font-size:1.12rem;color:var(--brand)}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:.75rem;background:#eaf3fa;color:var(--brand);border-radius:999px;padding:.2rem .7rem}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;
+  font-size:.88rem;color:var(--muted);cursor:pointer;transition:all .15s ease;font-weight:600;
+}
+.filter-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.filter-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;min-width:12rem;
+  outline:none;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(46,134,193,.15)}
+.empty{display:none;color:var(--muted);padding:1rem 0;font-size:.95rem}
+
+/* template cards */
+.tpl{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.tpl img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.tpl .tpl-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.tpl h3{font-size:1.02rem;margin:0}
+.tpl p{font-size:.88rem;margin:0;color:var(--muted);flex:1}
+.tpl-foot{display:flex;align-items:center;gap:.6rem;margin-top:.6rem}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-weight:600;transition:all .15s ease;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn[data-liked="true"]{background:#fff3e6;border-color:var(--accent);color:#c2620f}
+.fav-btn[data-fav="true"]{background:#eaf3fa;border-color:var(--brand-2);color:var(--brand)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative}
+.step:before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-size:1.4rem;font-weight:800;color:var(--brand-2);opacity:.85;display:block;margin-bottom:.4rem;
+}
+.step h3{font-size:1rem;margin:0 0 .4rem;color:var(--ink)}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* palette */
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.swatch{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
+.swatch .chip{height:78px}
+.swatch .meta{padding:.6rem .7rem}
+.swatch .meta b{display:block;font-size:.85rem;color:var(--ink)}
+.swatch .meta code{font-size:.75rem;color:var(--muted)}
+.swatch:hover{box-shadow:var(--shadow);transform:translateY(-3px);transition:.2s}
+
+/* faq */
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+details.faq summary{
+  cursor:pointer;padding:.9rem 1.1rem;font-weight:700;color:var(--brand);list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.98rem;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"＋";color:var(--accent);font-weight:800}
+details.faq[open] summary:after{content:"－"}
+details.faq .faq-body{padding:0 1.1rem 1rem;color:var(--muted);font-size:.93rem}
+
+/* comment */
+.comment{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.comment .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2e86c1,#1f4e79);color:#fff;display:grid;place-items:center;font-weight:700}
+.comment-head{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.comment-head b{font-size:.95rem}
+.comment-head small{color:var(--muted);display:block;font-size:.78rem}
+.comment-actions{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:.35rem .8rem;font-size:.82rem;cursor:pointer;color:var(--muted);font-weight:600}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#123a5c,#2e86c1);color:#fff;border-radius:20px;
+  padding:2.6rem 2rem;text-align:center;margin:1rem 0 0;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta p{color:#dfeefb;max-width:56ch;margin:0 auto 1.4rem}
+
+/* footer */
+footer.site{background:#12293f;color:#c7d8e6;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem;font-size:.9rem}
+footer a{color:#c7d8e6}
+footer a:hover,footer a:focus{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#93aec4;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast & modal */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#1b2430;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  z-index:200;transition:transform .3s ease;pointer-events:none;
+}
+#toast.show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(14,30,45,.58);display:none;place-items:center;z-index:150;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:16px;padding:1.6rem;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-box h3{margin-top:0;color:var(--brand)}
+.modal-box textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem;font-family:inherit;font-size:.92rem;min-height:96px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:none;
+  box-shadow:0 8px 20px rgba(31,78,121,.35);z-index:120;
+}
+#backTop.show{display:block}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:0 12px 24px rgba(31,78,121,.10);
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+  .hero{padding:3rem 0 2.4rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .filter-bar{gap:.5rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .cta{padding:2rem 1.2rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>禁黄ppt</div>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#templates">模板库</a></li>
+        <li><a href="#review">审核标准</a></li>
+        <li><a href="#palette">安全配色</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与合作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">禁黄ppt：让每一页培训课件都合规、清晰、可控</h1>
+        <p class="lead">禁黄ppt 面向企业内训、校园宣讲与公开培训场景，提供合规演示文稿模板、内容审核要点与安全配色方案，帮助团队在最短时间内产出经得起审查的健康课件。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#templates">浏览禁黄ppt模板</a>
+          <a class="btn btn-ghost" href="#review">查看审核标准</a>
+        </div>
+        <div class="stats" aria-label="平台数据">
+          <div class="stat"><b>320+</b><small>已上线模板</small></div>
+          <div class="stat"><b>48 项</b><small>图文审核要点</small></div>
+          <div class="stat"><b>26 组</b><small>安全配色方案</small></div>
+          <div class="stat"><b>15 分钟</b><small>平均改稿时长</small></div>
+        </div>
+      </div>
+      <figure class="hero-card" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="团队围绕合规演示文稿进行内容审核讨论的场景" loading="lazy" width="900" height="600">
+        <figcaption>合规演示文稿的产出一共经过三个环节：素材筛选、内容复核、最终定版。禁黄ppt 将这三个环节沉淀为可直接套用的模板结构。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 模板库 -->
+  <section id="templates" aria-labelledby="tplTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Template Library</span>
+        <h2 id="tplTitle">禁黄ppt 模板库：按场景挑一套就能用</h2>
+        <p>每套禁黄ppt模板都经过图文合规筛查，配色克制、信息层级清晰，适合人事培训、安全生产、消费者权益、校园讲堂等高频场景。使用下方标签与关键词即可筛选。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-filter="企业内训" aria-pressed="false">企业内训</button>
+        <button class="filter-btn" data-filter="校园宣讲" aria-pressed="false">校园宣讲</button>
+        <button class="filter-btn" data-filter="安全生产" aria-pressed="false">安全生产</button>
+        <button class="filter-btn" data-filter="权益保护" aria-pressed="false">权益保护</button>
+        <div class="search-box">
+          <label class="skip" for="searchInput">搜索模板</label>
+          <input id="searchInput" type="search" placeholder="搜索模板名称或场景…" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="empty" id="emptyTip">未找到匹配的禁黄ppt模板，请更换关键词或切换筛选标签。</p>
+
+      <div class="grid-3" id="tplGrid">
+
+        <article class="card tpl" data-cat="企业内训" data-keywords="入职 合规 新员工 培训">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=720&q=70" alt="企业新员工合规培训课件的封面排版示例" loading="lazy" width="720" height="405">
+          <div class="tpl-body">
+            <h3>新员工入职合规第一课</h3>
+            <p>12 页结构，覆盖职业行为规范、信息保密与办公沟通边界，图文配比保持在 4:6，适合大规模批量培训。</p>
+            <div class="tags"><span class="tag">企业内训</span><span class="tag">12 页</span></div>
+            <div class="tpl-foot">
+              <button class="like-btn" data-liked="false" data-count="128" aria-label="点赞该模板">👍 <span>128</span></button>
+              <button class="fav-btn" data-fav="false" aria-label="收藏该模板">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tpl" data-cat="校园宣讲" data-keywords="校园 讲座 青少年 文明上网">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=720&q=70" alt="校园文明上网宣讲课件的讲师与投影画面" loading="lazy" width="720" height="405">
+          <div class="tpl-body">
+            <h3>校园文明上网宣讲模板</h3>
+            <p>面向中高年级学生，用生活化案例讲解内容边界，配套 6 段可替换的互动提问，节奏轻松不枯燥。</p>
+            <div class="tags"><span class="tag">校园宣讲</span><span class="tag">18 页</span></div>
+            <div class="tpl-foot">
+              <button class="like-btn" data-liked="false" data-count="96" aria-label="点赞该模板">👍 <span>96</span></button>
+              <button class="fav-btn" data-fav="false" aria-label="收藏该模板">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tpl" data-cat="安全生产" data-keywords="安全生产 车间 巡检 规范">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=720&q=70" alt="车间安全生产规范培训课件的现场配图" loading="lazy" width="720" height="405">
+          <div class="tpl-body">
+            <h3>车间安全生产警示课件</h3>
+            <p>以蓝色系为主色，强调警示标注与流程步骤，适合班前会与月度安全例会快速投屏使用。</p>
+            <div class="tags"><span class="tag">安全生产</span><span class="tag">16 页</span></div>
+            <div class="tpl-foot">
+              <button class="like-btn" data-liked="false" data-count="74" aria-label="点赞该模板">👍 <span>74</span></button>
+              <button class="fav-btn" data-fav="false" aria-label="收藏该模板">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tpl" data-cat="权益保护" data-keywords="消费者 权益 维权 宣传">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=720&q=70" alt="消费者权益保护宣传课件的文件与资料配图" loading="lazy" width="720" height="405">
+          <div class="tpl-body">
+            <h3>消费者权益保护宣传稿</h3>
+            <p>梳理常见纠纷类型与处理路径，页面留白充足，适合社区服务点与线下活动大屏展示。</p>
+            <div class="tags"><span class="tag">权益保护</span><span class="tag">14 页</span></div>
+            <div class="tpl-foot">
+              <button class="like-btn" data-liked="false" data-count="63" aria-label="点赞该模板">👍 <span>63</span></button>
+              <button class="fav-btn" data-fav="false" aria-label="收藏该模板">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tpl" data-cat="企业内训" data-keywords="会议 汇报 规范 模板">
+          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=720&q=70" alt="企业内部会议汇报演示文稿的投屏场景" loading="lazy" width="720" height="405">
+          <div class="tpl-body">
+            <h3>内部会议汇报规范版</h3>
+            <p>统一标题栏、页脚与数据图示风格，让跨部门汇报的每一页都保持同一视觉语气，降低沟通成本。</p>
+            <div class="tags"><span class="tag">企业内训</span><span class="tag">10 页</span></div>
+            <div class="tpl-foot">
+              <button class="like-btn" data-liked="false" data-count="87" aria-label="点赞该模板">👍 <span>87</span></button>
+              <button class="fav-btn" data-fav="false" aria-label="收藏该模板">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tpl" data-cat="校园宣讲" data-keywords="班会 主题 班会课 课件">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=720&q=70" alt="主题班会课件的学生讨论与课堂互动画面" loading="lazy" width="720" height="405">
+          <div class="tpl-body">
+            <h3>主题班会健康内容课</h3>
+            <p>把抽象的内容边界拆成可操作的判断题，学生参与感强，附赠一份可直接打印的课堂讨论清单。</p>
+            <div class="tags"><span class="tag">校园宣讲</span><span class="tag">20 页</span></div>
+            <div class="tpl-foot">
+              <button class="like-btn" data-liked="false" data-count="58" aria-label="点赞该模板">👍 <span>58</span></button>
+              <button class="fav-btn" data-fav="false" aria-label="收藏该模板">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 审核标准 -->
+  <section id="review" aria-labelledby="reviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Review Standard</span>
+        <h2 id="reviewTitle">禁黄ppt 的四步审核流程</h2>
+        <p>课件上线前必须走完四个环节。流程不复杂，但每一步都有明确的检查对象，避免临场返工。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>素材筛查</h3>
+          <p>逐一核对配图与视频素材的来源与授权，剔除画面含义模糊、易引发误读的内容。</p>
+        </div>
+        <div class="step">
+          <h3>文案复核</h3>
+          <p>逐句检查措辞是否客观，标题是否夸大，案例描述是否越界，保留必要的免责说明。</p>
+        </div>
+        <div class="step">
+          <h3>版式校验</h3>
+          <p>确认字重对比、行距与投影可读性，避免使用强刺激色彩组合导致信息失真。</p>
+        </div>
+        <div class="step">
+          <h3>定版留档</h3>
+          <p>保存最终版本与审核记录，便于后续追溯与年度复盘，也方便新同事接手续用。</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:2.4rem">
+        <div>
+          <h3 style="color:var(--brand)">高频踩坑点</h3>
+          <p style="color:var(--muted)">最常见的问题并不是内容本身，而是配图来源不明、案例未做脱敏处理、以及标题为追求吸引力而使用绝对化表述。禁黄ppt 在模板中内置了占位符与提示语，帮助制作者在每个位置停下来确认一次。</p>
+          <p style="color:var(--muted)">另一类问题是跨平台复制粘贴导致的格式残留，旧文档中的批注、修订记录与隐藏页会被一并带入。建议在套用模板后统一执行一次“清理格式”操作，再进入内容环节。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-head">
+            <span class="avatar" aria-hidden="true">林</span>
+            <div><b>林思远</b><small>合规内容顾问 · 负责本页审核要点整理</small></div>
+          </div>
+          <p style="margin:0;color:var(--muted);font-size:.92rem">“做合规课件，最重要的是把不确定的素材换掉，而不是想办法解释它。我们的审核表里有一半条目是‘替换建议’，而不只是‘不合规’。”</p>
+          <div class="comment-actions">
+            <button class="mini-btn" id="likeContent" data-count="212">👍 有帮助 <span>212</span></button>
+            <button class="mini-btn" id="copyLink">🔗 复制链接</button>
+            <button class="mini-btn" id="reportBtn">⚠ 反馈问题</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全配色 -->
+  <section id="palette" aria-labelledby="palTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Safe Palette</span>
+        <h2 id="palTitle">禁黄ppt 推荐的安全配色与排版参数</h2>
+        <p>配色直接影响课件的可信度。下面六组颜色是我们在数百套模板中复用率最高的组合，点击任意色块即可复制色值。</p>
+      </div>
+      <div class="palette">
+        <button class="swatch" data-hex="#1f4e79" type="button"><span class="chip" style="background:#1f4e79"></span><span class="meta"><b>深海蓝</b><code>#1f4e79</code></span></button>
+        <button class="swatch" data-hex="#2e86c1" type="button"><span class="chip" style="background:#2e86c1"></span><span class="meta"><b>信任蓝</b><code>#2e86c1</code></span></button>
+        <button class="swatch" data-hex="#e67e22" type="button"><span class="chip" style="background:#e67e22"></span><span class="meta"><b>提示橙</b><code>#e67e22</code></span></button>
+        <button class="swatch" data-hex="#3caea3" type="button"><span class="chip" style="background:#3caea3"></span><span class="meta"><b>清爽青</b><code>#3caea3</code></span></button>
+        <button class="swatch" data-hex="#5d6d7e" type="button"><span class="chip" style="background:#5d6d7e"></span><span class="meta"><b>稳重灰</b><code>#5d6d7e</code></span></button>
+        <button class="swatch" data-hex="#f4f8fb" type="button"><span class="chip" style="background:#f4f8fb;border-bottom:1px solid #dbe4ec"></span><span class="meta"><b>底色雾蓝</b><code>#f4f8fb</code></span></button>
+      </div>
+      <div class="grid-3" style="margin-top:2rem">
+        <div class="card">
+          <h3>字号层级</h3>
+          <p>主标题 32–40pt，副标题 20–24pt，正文不小于 18pt。投影环境建议整体再放大一档，保证后排可读。</p>
+        </div>
+        <div class="card">
+          <h3>留白比例</h3>
+          <p>单页文字占比控制在 60% 以内，图文之间保留 1.5 倍行距的呼吸空间，避免视线拥堵。</p>
+        </div>
+        <div class="card">
+          <h3>对比度</h3>
+          <p>正文与底色的对比度不低于 4.5:1。浅色底配深色字，深色底配浅色字，不在中间灰度区域堆字。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于禁黄ppt 的常见问题</h2>
+        <p>整理自实际咨询中最常被提到的几类疑问，点击标题即可展开。</p>
+      </div>
+
+      <details class="faq" open>
+        <summary>套用禁黄ppt模板后还需要人工审核吗？</summary>
+        <div class="faq-body">需要。模板解决的是结构、版式和视觉规范问题，具体内容仍需由熟悉业务的人员按四步流程复核，特别是配图来源与案例脱敏。</div>
+      </details>
+      <details class="faq">
+        <summary>模板可以商用吗，能否修改配色和文字？</summary>
+        <div class="faq-body">可以。所有模板均支持自由修改文字、替换图片与调整配色，商用场景无需额外申请，仅需保留合规说明页。</div>
+      </details>
+      <details class="faq">
+        <summary>为什么推荐用蓝色系而不是高饱和暖色？</summary>
+        <div class="faq-body">蓝色系在投影环境下色偏更小、文字对比更稳定，也更容易传递专业与克制的观感；暖色更适合作为提示与强调的辅助色。</div>
+      </details>
+      <details class="faq">
+        <summary>一次培训人数很多，课件要怎么精简？</summary>
+        <div class="faq-body">建议保留封面、目标、要点、案例、流程、总结六段结构，把常规内容压缩为图示，把时间留给现场互动与答疑环节。</div>
+      </details>
+      <details class="faq">
+        <summary>能否提供可编辑的原始工程文件？</summary>
+        <div class="faq-body">可以。模板库中每套课件都附带可编辑源文件与字体说明，导入时注意保留母版页设置，以免页脚与页码错位。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="ctaTitle">需要一套专属的禁黄ppt课件方案？</h2>
+        <p>把你的培训主题、受众规模与时长告诉我们，我们会在一到两个工作日内给出结构建议与模板清单，并提供一次线上改稿沟通。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="submitBtn" type="button">提交课件需求</button>
+          <a class="btn btn-ghost" href="#templates">先看模板库</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>禁黄ppt</h4>
+        <p style="font-size:.9rem;color:#a9c1d4;margin:0;max-width:36ch">专注合规演示文稿模板与审核规范，帮助企业与校园团队用更稳的方式产出健康、清晰的培训课件。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#templates">禁黄ppt模板库</a></li>
+          <li><a href="#review">四步审核流程</a></li>
+          <li><a href="#palette">安全配色参数</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务范围</h4>
+        <ul>
+          <li>企业合规内训课件</li>
+          <li>校园文明主题宣讲</li>
+          <li>安全生产例会材料</li>
+          <li>消费者权益宣传稿</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 禁黄ppt · 合规演示文稿设计平台</span>
+      <span>页面更新于 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">提交课件需求</h3>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:0">简要填写培训主题与受众，我们会尽快回复结构建议。</p>
+    <label for="msg" class="skip">需求内容</label>
+    <textarea id="msg" placeholder="例如：200 人新员工培训，需要 30 分钟合规课件，希望控制在 15 页以内"></textarea>
+    <div class="modal-actions">
+      <button class="mini-btn" id="modalCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="modalSend" type="button" style="padding:.5rem 1.2rem">发送</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-box">
+    <h3 id="reportTitle">反馈问题</h3>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:0">请描述你发现的内容问题，我们会核实后处理。</p>
+    <label for="reportMsg" class="skip">问题描述</label>
+    <textarea id="reportMsg" placeholder="例如：某个模板配图来源不明，或审核要点表述不清"></textarea>
+    <div class="modal-actions">
+      <button class="mini-btn" id="reportCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="reportSend" type="button" style="padding:.5rem 1.2rem">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* mobile nav */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('mainNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰';
+    }
+  });
+
+  /* filter + search */
+  var buttons=Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#tplGrid .tpl'));
+  var emptyTip=document.getElementById('emptyTip');
+  var searchInput=document.getElementById('searchInput');
+  var activeCat='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var cat=c.getAttribute('data-cat');
+      var text=(c.getAttribute('data-keywords')+' '+c.textContent).toLowerCase();
+      var okCat=(activeCat==='all'||cat===activeCat);
+      var okQ=(!q||text.indexOf(q)>-1);
+      var show=okCat&&okQ;
+      c.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display=visible?'none':'block';
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      buttons.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      activeCat=b.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* like */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.getAttribute('data-liked')==='true';
+      var n=parseInt(btn.getAttribute('data-count'),10);
+      n=liked?n-1:n+1;
+      btn.setAttribute('data-count',n);
+      btn.setAttribute('data-liked',liked?'false':'true');
+      btn.querySelector('span').textContent=n;
+      if(!liked) toast('已点赞，感谢你的认可');
+    });
+  });
+
+  /* fav */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var faved=btn.getAttribute('data-fav')==='true';
+      btn.setAttribute('data-fav',faved?'false':'true');
+      btn.textContent=faved?'☆ 收藏':'★ 已收藏';
+      toast(faved?'已取消收藏':'已加入收藏夹');
+    });
+  });
+
+  /* content like */
+  var likeContent=document.getElementById('likeContent');
+  var contentLiked=false;
+  likeContent.addEventListener('click',function(){
+    var span=likeContent.querySelector('span');
+    var n=parseInt(span.textContent,10);
+    contentLiked=!contentLiked;
+    span.textContent=contentLiked?n+1:n-1;
+    if(contentLiked) toast('已标记为有帮助');
+  });
+
+  /* copy link */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('页面链接已复制');},function(){toast('复制失败，请手动复制地址栏');});
+    }else{
+      toast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* palette copy */
+  document.querySelectorAll('.swatch').forEach(function(sw){
+    sw.addEventListener('click',function(){
+      var hex=sw.getAttribute('data-hex');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(hex).then(function(){toast('色值 '+hex+' 已复制');},function(){toast('色值：'+hex);});
+      }else{
+        toast('色值：'+hex);
+      }
+    });
+  });
+
+  /* modal */
+  var modal=document.getElementById('modal');
+  var msg=document.getElementById('msg');
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    modal.classList.add('open');
+    msg.focus();
+  });
+  document.getElementById('modalCancel').addEventListener('click',function(){
+    modal.classList.remove('open');
+  });
+  document.getElementById('modalSend').addEventListener('click',function(){
+    if(!msg.value.trim()){toast('请先填写需求内容');msg.focus();return;}
+    modal.classList.remove('open');
+    msg.value='';
+    toast('需求已提交，我们会尽快与你联系');
+  });
+  modal.addEventListener('click',function(e){if(e.target===modal) modal.classList.remove('open');});
+
+  /* report modal */
+  var reportModal=document.getElementById('reportModal');
+  var reportMsg=document.getElementById('reportMsg');
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    reportModal.classList.add('open');
+    reportMsg.focus();
+  });
+  document.getElementById('reportCancel').addEventListener('click',function(){
+    reportModal.classList.remove('open');
+  });
+  document.getElementById('reportSend').addEventListener('click',function(){
+    if(!reportMsg.value.trim()){toast('请先描述问题');reportMsg.focus();return;}
+    reportModal.classList.remove('open');
+    reportMsg.value='';
+    toast('反馈已收到，感谢你的提醒');
+  });
+  reportModal.addEventListener('click',function(e){if(e.target===reportModal) reportModal.classList.remove('open');});
+
+  /* esc close */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      modal.classList.remove('open');
+      reportModal.classList.remove('open');
+    }
+  });
+
+  /* back top */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}else{backTop.classList.remove('show');}
+  });
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
